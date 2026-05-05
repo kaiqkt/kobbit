@@ -18,5 +18,5 @@ interface Backend<C : SagaContext> {
     suspend fun subscribe(deliver: suspend (Transaction<C>) -> Signal<C>)
 
     /** Stops delivering transactions to the registered handler. */
-    suspend fun unsubscribe()
+    fun unsubscribe()
 }

@@ -33,7 +33,7 @@ class InMemoryBackend<C : SagaContext> : Backend<C> {
     }
 
     /** Closes the channel, causing [subscribe] to return. */
-    override suspend fun unsubscribe() {
+    override fun unsubscribe() {
         channel.close()
     }
 }

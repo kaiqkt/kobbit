@@ -116,7 +116,7 @@ class OrchestratorTest {
             subscriber = deliver
         }
 
-        override suspend fun unsubscribe() {}
+        override fun unsubscribe() {}
 
         suspend fun deliver(transaction: Transaction<C>, orchestrator: Orchestrator<C>): Signal<C> {
             orchestrator.listen()

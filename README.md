@@ -133,7 +133,7 @@ val orchestrator = Orchestrator(
 // start listening in a coroutine
 launch { orchestrator.listen() }
 
-// start a saga — id is optional, defaults to a new ULID
+// start a saga — id is optional, defaults to a new UUID
 orchestrator.start(
     saga = createOrderSaga,
     context = OrderContext(userId = "u-123", amount = BigDecimal("99.99"))
@@ -145,16 +145,6 @@ orchestrator.start(
     context = OrderContext(userId = "u-456", amount = BigDecimal("49.99")),
     id = httpRequest.traceId
 )
-```
-
-### Lifecycle
-
-```kotlin
-// use ensures close() is called even on exception
-orchestrator.use { orc ->
-    launch { orc.listen() }
-    orc.start(saga = createOrderSaga, context = OrderContext(...))
-}
 ```
 
 ### Custom backend

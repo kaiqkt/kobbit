@@ -1,6 +1,7 @@
 package com.kaiqkt.kobbit.core
 
-import io.azam.ulidj.ULID
+import java.io.Closeable
+import java.util.UUID
 
 /**
  * Drives saga execution by processing transactions and routing signals.
@@ -13,15 +14,15 @@ class Orchestrator<C : SagaContext>(
     private val backend: Backend<C>,
     private val onFinish: (suspend (C) -> Unit)? = null,
     private val onAbort: (suspend (C, Throwable?) -> Unit)? = null
-) : SagaCloseable {
+) : Closeable {
 
     /**
      * Creates the initial [Transaction] for [saga] and enqueues it for processing.
      *
-     * @param id Optional saga identifier. Defaults to a new ULID. Pass the caller's trace ID
+     * @param id Optional saga identifier. Defaults to a new UUID. Pass the caller's trace ID
      * to correlate the saga with an external request.
      */
-    suspend fun start(saga: SagaDefinition<C>, context: C, id: String = ULID.random()) {
+    suspend fun start(saga: SagaDefinition<C>, context: C, id: String = UUID.randomUUID().toString()) {
         val transaction = Transaction(id = id, node = saga.entryNode, context = context)
         backend.publish(Schedule(transaction))
     }
@@ -63,7 +64,8 @@ class Orchestrator<C : SagaContext>(
         }
     }
 
-    override suspend fun close() {
+    /** Stops processing transactions. */
+    override fun close() {
         backend.unsubscribe()
     }
 }

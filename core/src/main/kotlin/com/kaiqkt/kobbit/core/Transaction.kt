@@ -1,19 +1,19 @@
 package com.kaiqkt.kobbit.core
 
-import io.azam.ulidj.ULID
 import java.time.Instant
+import java.util.UUID
 
 /**
  * A running instance of a saga — binds the execution graph to a context and tracks progress.
  *
- * @property id Unique identifier. Auto-generated as ULID unless provided by the caller.
+ * @property id Unique identifier. Auto-generated as UUID unless provided by the caller.
  * @property startedAt Timestamp of when the saga was initiated.
  * @property node The current node in the execution graph.
  * @property context The shared domain state mutated by each step.
  * @property attempt Current retry count for the active node.
  */
 data class Transaction<C : SagaContext>(
-    val id: String = ULID.random(),
+    val id: String = UUID.randomUUID().toString(),
     val startedAt: Instant = Instant.now(),
     val node: Node<C>,
     val context: C,
