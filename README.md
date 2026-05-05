@@ -1,5 +1,7 @@
 # kobbit
 
+[![](https://jitpack.io/v/kaiqkt/kobbit.svg)](https://jitpack.io/#kaiqkt/kobbit)
+
 Kotlin saga pattern library with coroutines support. Orchestrates distributed transactions through a graph of steps and compensations.
 
 ## Modules
